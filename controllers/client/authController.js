@@ -46,7 +46,6 @@ const registerUser = async (req, res) => {
 // Login user
 const loginUser = async (req, res) => {
   const { email, password } = req.body;
-  console.log("login user", { email, password })
   if (!email || !password) {
     return sendError(res, "Email and password required", 400);
   }
@@ -81,7 +80,7 @@ const loginUser = async (req, res) => {
         fullname: `${user.firstname} ${user.lastname}`,
         email: user.email,
         mobile: user.mobile,
-        profile: user.profile ? `http://localhost:2025/uploads/${user.profile}` : null,
+        profile: user.profile ? `https://movie-flix-product-backend.onrender.com/uploads/${user.profile}` : null,
       },
       token,
     },
